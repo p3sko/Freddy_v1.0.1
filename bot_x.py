@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -28,11 +29,19 @@ def creer_client_x():
 
 mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
+def lire_messages():
+    # plusieurs messages séparés par une ligne « --- » : un par jour, à tour de rôle
+    texte = FICHIER_MESSAGE.read_text(encoding="utf-8") if FICHIER_MESSAGE.exists() else ""
+    messages = [m.strip() for m in re.split(r"^\s*---\s*$", texte, flags=re.M) if m.strip()]
+    return messages or [MESSAGE_PAR_DEFAUT]
+
 def creer_message():
     maintenant = dt.datetime.now()
     mois_fr = mois[maintenant.month - 1]
     date_formatee = f"{maintenant.day} {mois_fr} {maintenant.year}"
-    modele = FICHIER_MESSAGE.read_text(encoding="utf-8").strip() if FICHIER_MESSAGE.exists() else MESSAGE_PAR_DEFAUT
+    messages = lire_messages()
+    # même choix que l'aperçu de S17 : numéro du jour modulo le nombre de messages
+    modele = messages[maintenant.date().toordinal() % len(messages)]
     return modele.replace("{date}", date_formatee)
 
 def verifier_message(texte):
