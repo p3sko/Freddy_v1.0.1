@@ -2,6 +2,11 @@ name: Publication quotidienne sur X
 
 on:
   workflow_dispatch:
+    inputs:
+      seulement_garder_actif:
+        description: "Ne rien publier : seulement vérifier que le dépôt reste actif"
+        type: boolean
+        default: false
 
   schedule:
     - cron: "20 4 * * *"
@@ -9,6 +14,7 @@ on:
 
 jobs:
   publier:
+    if: ${{ !inputs.seulement_garder_actif }}
     runs-on: ubuntu-latest
 
     permissions:
@@ -34,3 +40,29 @@ jobs:
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           MODE_SIMULATION: "false"
         run: python bot_x.py
+
+  # GitHub coupe un workflow programmé après 60 jours sans activité dans le dépôt (c'est arrivé le 09/10/2026).
+  # Un commit du bot dès que le dernier date de plus de 45 jours compte comme activité : au plus 8 commits par an.
+  garder-actif:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Télécharger le projet
+        uses: actions/checkout@v6
+
+      - name: Commit d'activité si le dépôt dort depuis 45 jours
+        run: |
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "$age" -lt $((45 * 86400)) ]; then
+            echo "Dernier commit il y a $((age / 86400)) jours : rien à faire."
+            exit 0
+          fi
+          date -u +%Y-%m-%dT%H:%M:%SZ > .github/derniere-activite.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/derniere-activite.txt
+          git commit -m "Garder la publication programmée active"
+          git push
