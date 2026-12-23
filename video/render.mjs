@@ -20,7 +20,7 @@ const [mode, a, c, d, e, f] = process.argv.slice(2)
 if (mode == 'readme') {
   // The README's pictures are frames of the trailer, without the film's scratches.  node render.mjs readme <folder>
   await p.evaluate(() => { window.clean = true })
-  for (const [name, t] of Object.entries({ hero: 12.7, message: 19.3, rotation: 21.85, publie: 27.62, simulation: 32.2, echec: 35, video: 50.6 })) fs.writeFileSync(path.join(a, name + '.jpg'), await shot(t, 'jpeg'))
+  for (const [name, t] of Object.entries({ hero: 12.7, message: 19.3, rotation: 21.85, publie: 27.62, simulation: 32.2, echec: 35 })) fs.writeFileSync(path.join(a, name + '.jpg'), await shot(t, 'jpeg'))
   await b.close(); process.exit()
 }
 if (mode == 'still') { let i = 0; for (const t of a.split(',')) { const s = Date.now(); fs.writeFileSync(`${c}-${String(i++).padStart(2, '0')}.jpg`, await shot(+t, 'jpeg')); console.log(t, Date.now() - s, 'ms') } }

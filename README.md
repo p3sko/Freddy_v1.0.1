@@ -23,7 +23,9 @@
 
 ## La vidéo
 
-<p align="center"><a href="docs/Freddy-trailer.mp4"><img src="docs/img/video.webp" width="100%" alt="Regarder la réclame de Freddy (1 minute)"></a></p>
+https://github.com/user-attachments/assets/bc9b8cd3-4420-43de-b44e-39ee6541cba5
+
+<p align="center"><a href="docs/Freddy-trailer.mp4?raw=true">Télécharger la vidéo</a></p>
 
 ## 🔴 Vous écrivez
 
