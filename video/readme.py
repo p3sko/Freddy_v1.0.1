@@ -1,0 +1,10 @@
+"""Rounds the README's pictures and saves them for the web: readme.py  (after: node render.mjs readme a/readme)"""
+import os
+from PIL import Image, ImageDraw
+V = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(V, "..", "docs", "img")
+def save(im, name, size):
+    im = im.convert("RGB").resize(size, Image.LANCZOS).convert("RGBA"); w, h = size; k = 4
+    m = Image.new("L", (w * k, h * k)); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * k - 1, h * k - 1), 36 * k, fill=255); im.putalpha(m.resize(size, Image.LANCZOS)); im.save(f"{out}/{name}.webp", quality=88, method=6)
+for n in ("hero", "message", "rotation", "publie", "simulation", "echec"):
+    im = Image.open(f"{V}/a/readme/{n}.jpg"); save(im.crop((0, 14, 1920, 926)) if n == "hero" else im, n, (1600, 760) if n == "hero" else (1600, 900))
+Image.open(f"{V}/src/lapin.webp").convert("RGB").save(f"{out}/lapin.webp", quality=88, method=6)
