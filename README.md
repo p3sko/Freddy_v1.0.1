@@ -1,257 +1,193 @@
-![Freddy — Bot journalier sur X](assets/freddy-banner.png)
+<p align="center"><img src="docs/img/hero.webp" width="100%" alt="Freddy, le bot qui publie sur X, chaque jour, à votre place"></p>
 
-# Freddy
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13-f0b63a?style=for-the-badge&labelColor=063a2c" alt="Python 3.13">
+  <img src="https://img.shields.io/badge/serveur-aucun-3aa99c?style=for-the-badge&labelColor=063a2c" alt="Aucun serveur">
+  <a href="https://github.com/p3sko/Freddy_v1.0.1/actions/workflows/publication.yml"><img src="https://img.shields.io/github/actions/workflow/status/p3sko/Freddy_v1.0.1/publication.yml?style=for-the-badge&label=publication&labelColor=063a2c" alt="État de la dernière publication"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-d13b29?style=for-the-badge&labelColor=063a2c" alt="Licence MIT"></a>
+</p>
 
-Freddy is a simple Python bot that automatically publishes a dated message on X\. It can be tested locally without publishing, then run every day with GitHub Actions, even when its owner’s computer is turned off\.
+<p align="center"><a href="https://github.com/p3sko/Freddy_v1.0.1/fork"><img src="docs/img/creer.svg" width="360" alt="Créer mon Freddy"></a></p>
 
-The project uses:
+<p align="center"><a href="#in-english">In English</a> · <a href="#installer-freddy">Installer</a> · <a href="#questions-fréquentes">Questions fréquentes</a> · <a href="https://x.com/FreddyTwix">Voir Freddy sur X</a></p>
 
-- Python;
-- [Tweepy](https://www.tweepy.org/) to communicate with the X API;
-- `python-dotenv` to load local variables;
-- GitHub Actions for automatic publishing\.
+## C'est quoi, Freddy ?
 
-## How it works
+**Freddy est un petit bot Python qui publie un message daté sur X, une fois par jour.** Il tourne sur GitHub Actions : votre PC peut rester éteint, et il n'y a aucun serveur à louer.
 
-On each run, the program:
+| | Étape | Ce que Freddy fait pour vous |
+|:-:|---|---|
+| 🔴 | **Vous écrivez** | Un ou plusieurs messages dans `message.txt`. |
+| 🟡 | **Freddy prépare** | Il choisit le message du jour, y met la date et vérifie qu'il tient en 280 caractères. |
+| 🟢 | **Freddy publie** | Une fois par jour, tout seul. Si ça échoue, GitHub vous le montre en rouge. |
 
-1. gets the current date;
-2. translates the month into French;
-3. builds the message;
-4. checks that it does not exceed 280 characters;
-5. displays the message in simulation mode or publishes it on X in real mode\.
+## La vidéo
 
-> **Important:** the French month translation is intentional and is part of the current date-formatting logic in `bot_x.py`. The month names remain in French even though this README is in English. Do not remove or translate that mapping unless you also update the corresponding code and the desired output format.
+<p align="center"><a href="docs/Freddy-trailer.mp4"><img src="docs/img/video.webp" width="100%" alt="Regarder la réclame de Freddy (1 minute)"></a></p>
 
-The workflow can be configured to run every day at the time and in the time zone chosen by its user\.
+## 🔴 Vous écrivez
 
-## Requirements
+<p align="center"><img src="docs/img/message.webp" width="100%" alt="Le fichier message.txt, où {date} devient la date du jour"></p>
 
-- Python 3\.13 recommended;
-- Git;
-- an X account;
-- access to the [X Developer Console](https://console.x.com/);
-- an X application authorized to read and publish messages;
-- a GitHub account to use the automation\.
+- **Un seul fichier** : tout le texte est dans `message.txt`.
+- **La date toute seule** : `{date}` devient la date du jour en français, par exemple « 23 décembre 2026 ».
 
-Access to the X API and publishing may depend on the plan and credits available on the developer account\.
+<p align="center"><img src="docs/img/rotation.webp" width="100%" alt="Plusieurs messages, un par jour, à tour de rôle"></p>
 
-## 1\. Get the project
+- **Plusieurs messages** : séparez-les par une ligne `---`. Freddy en prend un par jour, à tour de rôle.
 
-Clone the repository directly:
-
-```bash
-git clone https://github.com/p3sko/Freddy_v1.0.1.git
-cd Freddy_v1.0.1
+```text
+Nous sommes le {date}. Ouvrez les yeux.
+---
+Déjà le {date} ? Suivez le lapin blanc.
 ```
 
-To create your own version on GitHub, it is preferable to click **Fork** from the repository page, then clone that fork\.
+## 🟡 Vous essayez
 
-## 2\. Create a Python environment
+<p align="center"><img src="docs/img/simulation.webp" width="100%" alt="Le mode simulation affiche le message sans rien envoyer sur X"></p>
 
-Create the virtual environment:
+- **Mode simulation** : sur votre PC, Freddy affiche le message sans rien envoyer. C'est le réglage par défaut.
+- **280 caractères** : un message trop long n'est jamais envoyé.
 
-```bash
-python -m venv .venv
-```
+## 🟢 Freddy publie
 
-On Windows PowerShell:
+<p align="center"><img src="docs/img/publie.webp" width="100%" alt="Le message publié sur X"></p>
+
+- **Tous les jours** : l'heure et le fuseau horaire se règlent dans le fichier du workflow.
+- **Toujours actif** : GitHub coupe les tâches programmées d'un dépôt endormi depuis 60 jours. Freddy fait un petit commit avant, pour continuer.
+- **Vos chiffres** : après chaque publication, le nombre d'abonnés et de posts est noté dans le journal du run.
+
+<p align="center"><img src="docs/img/echec.webp" width="100%" alt="Un échec de publication fait passer le run au rouge"></p>
+
+- **Un échec se voit** : le run passe au rouge, avec la raison donnée par X.
+
+## Installer Freddy
+
+Il vous faut un compte GitHub, un compte X et un accès à la [console développeur de X](https://console.x.com/). Selon votre offre, publier par l'API de X peut consommer des crédits payants.
+
+**1. Copiez le dépôt.** Cliquez [**Créer mon Freddy**](https://github.com/p3sko/Freddy_v1.0.1/fork).
+
+**2. Créez vos clés X.** Dans la console de X, créez une application, activez **OAuth 1.0a** avec les droits **lecture et écriture**, puis générez les quatre clés. Générez les jetons d'accès *après* avoir réglé les droits.
+
+**3. Donnez-les à GitHub.** Dans votre copie : **Settings → Secrets and variables → Actions → New repository secret**. Créez ces quatre secrets :
+
+| Nom du secret | Ce que X appelle |
+|---|---|
+| `X_API_KEY` | API Key (ou Consumer Key) |
+| `X_API_SECRET` | API Key Secret (ou Consumer Secret) |
+| `X_ACCESS_TOKEN` | Access Token |
+| `X_ACCESS_TOKEN_SECRET` | Access Token Secret |
+
+**4. Écrivez votre message** dans `message.txt`.
+
+**5. Allumez Freddy.** Onglet **Actions** → activez les workflows, puis **Publication quotidienne sur X** → **Enable workflow**.
+
+> [!WARNING]
+> Le bouton **Run workflow** publie pour de vrai, tout de suite. Pour essayer sans publier, utilisez le mode simulation ci-dessous.
+
+<details><summary><b>Essayer sur votre PC, sans rien publier</b></summary><br>
 
 ```powershell
+git clone https://github.com/VOTRE-COMPTE/Freddy_v1.0.1.git
+cd Freddy_v1.0.1
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-On macOS or Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install the dependencies:
-
-```bash
 python -m pip install -r requirements.txt
-```
-
-## 3\. Configure the X application
-
-In the [X Developer Console](https://console.x.com/):
-
-1. create an application;
-2. enable OAuth 1\.0a user authentication;
-3. grant the application read and write permissions;
-4. generate the API Key and its Secret;
-5. generate the Access Token and its Secret after configuring the permissions\.
-
-The bot uses four pieces of information:
-
-|Variable               |Corresponding X identifier                 |
-|-----------------------|-------------------------------------------|
-|`X_API_KEY`            |API Key, also called Consumer Key          |
-|`X_API_SECRET`         |API Key Secret, also called Consumer Secret|
-|`X_ACCESS_TOKEN`       |Access Token                               |
-|`X_ACCESS_TOKEN_SECRET`|Access Token Secret                        |
-
-The Bearer Token, Client ID, and Client Secret are not used by this project\.
-
-## 4\. Configure the local `.env` file
-
-Create a file named `.env` at the root of the project:
-
-```dotenv
-X_API_KEY=your_api_key
-X_API_SECRET=your_api_secret
-X_ACCESS_TOKEN=your_access_token
-X_ACCESS_TOKEN_SECRET=your_access_token_secret
-MODE_SIMULATION=true
-```
-
-Never publish this file\. It is already excluded by `.gitignore`, but you should always check before a commit:
-
-```bash
-git check-ignore -v .env
-```
-
-If a key is displayed publicly or sent by mistake, it must be revoked and regenerated immediately in the X Developer Console\.
-
-## 5\. Test without publishing
-
-Keep this value in `.env`:
-
-```dotenv
-MODE_SIMULATION=true
-```
-
-Then run:
-
-```bash
 python bot_x.py
 ```
 
-The terminal should display a line beginning with `[SIMULATION]`\. No message is then sent to X\.
+Sur macOS ou Linux, activez l'environnement avec `source .venv/bin/activate`.
 
-## 6\. Run a real local test
+Le terminal affiche `[SIMULATION]` suivi de votre message. Rien ne part sur X, et aucune clé n'est nécessaire.
 
-Warning: this operation actually publishes on the X account associated with the Access Tokens\.
-
-Temporarily modify `.env`:
+Pour publier depuis votre PC, créez un fichier `.env` avec vos quatre clés et `MODE_SIMULATION=false` :
 
 ```dotenv
+X_API_KEY=...
+X_API_SECRET=...
+X_ACCESS_TOKEN=...
+X_ACCESS_TOKEN_SECRET=...
 MODE_SIMULATION=false
 ```
 
-Then run:
+`.env` est ignoré par Git. Ne le partagez jamais.
+</details>
 
-```bash
-python bot_x.py
+<details><summary><b>Changer l'heure</b></summary><br>
+
+Dans `.github/workflows/publication.yml` :
+
+```yaml
+schedule:
+  - cron: "20 4 * * *"            # minute 20, heure 4, tous les jours
+    timezone: "Europe/Brussels"
 ```
 
-After the test, set `MODE_SIMULATION=true` again to avoid accidental publishing\.
+Enregistrez la modification sur GitHub : elle s'applique au jour suivant.
+</details>
 
-## 7\. Enable GitHub Actions
+## Questions fréquentes
 
-In your own GitHub repository, open:
+<details><summary><b>Pourquoi Freddy publie-t-il plus tard que prévu ?</b></summary><br>
 
-**Settings → Secrets and variables → Actions → New repository secret**
+L'heure du workflow est une heure de départ souhaitée. GitHub lance les tâches programmées quand il a de la place, souvent avec plusieurs heures de retard. Freddy publie bien chaque jour, mais ne comptez pas sur lui pour une heure précise.
+</details>
 
-Create exactly these four Repository secrets:
+<details><summary><b>Mes clés sont-elles en sécurité ?</b></summary><br>
+
+Elles restent dans les secrets de votre dépôt GitHub, que personne ne peut relire. Ne les écrivez jamais dans le code, dans le workflow ou dans un message. Si une clé fuit, régénérez-la tout de suite dans la console de X.
+</details>
+
+<details><summary><b>Erreur <code>401 Unauthorized</code></b></summary><br>
+
+Une clé manque, est fausse, a été révoquée ou vient d'une autre application. Vérifiez les quatre secrets.
+</details>
+
+<details><summary><b>Erreur <code>403 Forbidden</code></b></summary><br>
+
+L'application X doit avoir les droits **lecture et écriture**. Si vous les avez changés après coup, régénérez l'Access Token et son secret. X refuse aussi un message identique à un message récent : gardez `{date}` dans le texte, il change chaque jour.
+</details>
+
+<details><summary><b><code>Message trop long</code></b></summary><br>
+
+Le message dépasse 280 caractères une fois la date ajoutée. Raccourcissez-le dans `message.txt`.
+</details>
+
+<details><summary><b>Est-ce autorisé par X ?</b></summary><br>
+
+Les comptes automatisés sont soumis aux règles d'automatisation de X. Lisez-les, et évitez les messages répétitifs ou non sollicités.
+</details>
+
+<p align="center"><img src="docs/img/lapin.webp" width="100%" alt="Suivez le lapin blanc. Vous saurez pourquoi après…"></p>
+
+## In English
+
+**Freddy is a small Python bot that posts a dated message on X once a day.** It runs on GitHub Actions, so there is no server to rent and your computer can stay off.
+
+1. [Fork this repository](https://github.com/p3sko/Freddy_v1.0.1/fork).
+2. In the [X Developer Console](https://console.x.com/), create an app with OAuth 1.0a **read and write** access and generate its four keys. Posting through the X API may use paid credits.
+3. In your fork, add them under **Settings → Secrets and variables → Actions**: `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`.
+4. Write your text in `message.txt`. `{date}` becomes today's date, written in French. Separate several messages with a `---` line to rotate them, one a day.
+5. Enable the workflow in the **Actions** tab. **Run workflow** posts for real; to try without posting, run `python bot_x.py` on your computer, where simulation mode is the default.
+
+GitHub often starts scheduled jobs several hours late: Freddy posts every day, not at an exact time.
+
+---
+
+<details><summary><b>Pour les développeurs</b></summary><br>
 
 ```text
-X_API_KEY
-X_API_SECRET
-X_ACCESS_TOKEN
-X_ACCESS_TOKEN_SECRET
+bot_x.py                            le bot : message du jour, vérification, publication, chiffres
+message.txt                         vos messages
+.github/workflows/publication.yml   la publication quotidienne et le maintien en activité
+video/                              la réclame, dessinée en HTML et rendue image par image
 ```
 
-Each secret receives the corresponding value obtained from X\. Do not create a `MODE_SIMULATION` secret: the workflow defines it itself\.
+La date en français vient de la liste `mois` de `bot_x.py`.
 
-On a fork, GitHub may require workflows to be explicitly enabled in the **Actions** tab\.
+La réclame : `assets.py` découpe les images, `render.mjs` dessine, `mix.py` monte le son, `render.sh` enchaîne le tout. Les images de cette page en sont tirées (`node render.mjs readme a/readme`, puis `readme.py`). Les images et sons d'origine ne sont pas dans le dépôt.
+</details>
 
-The `.github/workflows/publication.yml` file:
+**Licence** : MIT, voir [LICENSE](LICENSE). Polices Outfit, Erica One et JetBrains Mono sous licence OFL.
 
-- installs Python 3\.13;
-- installs the dependencies;
-- injects the four secrets into the environment;
-- sets `MODE_SIMULATION` to `false`;
-- runs `bot_x.py` daily\.
-
-The **Run workflow** button therefore triggers a real publication\. It is not a simulation mode\.
-
-## 8\. Choose the time and time zone
-
-Scheduling is located in `.github/workflows/publication.yml`\. The `cron` field determines the days and execution time, while the `timezone` field accepts an IANA time zone identifier\.
-
-Each user can therefore choose their own publishing time and time zone\. Using an IANA time zone allows GitHub to automatically handle seasonal time changes\.
-
-After any modification to the workflow, make a commit and push it to apply it on GitHub\.
-
-## 9\. Customize the message
-
-The text is created in the `creer_message()` function in `bot_x.py`\. The `date_formatee` variable can be kept in the string to automatically include the date\.
-
-After a modification:
-
-1. run the bot in simulation mode;
-2. check the text and its length;
-3. make a commit;
-4. push the commit to GitHub\.
-
-Follow X’s automation rules and avoid repetitive or unwanted publications\.
-
-## Project structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── publication.yml
-├── .gitignore
-├── bot_x.py
-├── requirements.txt
-└── README.md
-```
-
-The `.env` file and the `.venv` environment remain only on the local machine and must not appear in the repository\.
-
-## Troubleshooting
-
-### `ModuleNotFoundError`
-
-Activate the virtual environment, then run again:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### `401 Unauthorized`
-
-One or more keys are missing, incorrect, revoked, or associated with another application\. Check the four variables without displaying their values publicly\.
-
-### `403 Forbidden`
-
-Check that the X application has read and write permissions\. If the permissions were changed after the Access Tokens were created, regenerate those tokens\.
-
-### `You are not allowed to create a Tweet with duplicate content`
-
-X refuses a publication identical to a recent publication\. Wait for the message to change or modify its content; do not run the same real test several times\.
-
-### GitHub Actions is green, but no publication appears
-
-Open the run in **Actions**, select the `publier` job, then view the **Exécuter le bot** step\. In the current version, a Tweepy error is displayed by the program but does not necessarily result in a red status in GitHub Actions\.
-
-### `Message trop long`
-
-The generated text exceeds 280 characters\. Shorten the message in `creer_message()`\.
-
-## Security
-
-- Never write a key directly in `bot_x.py` or in the workflow\.
-- Never commit `.env`\.
-- Use your own X credentials after forking the project\.
-- Never copy the original owner’s keys\.
-- Immediately regenerate any exposed key\.
-- Check GitHub Actions logs without copying secrets into them\.
-
-## License
-
-This project is distributed under the [MIT License](LICENSE)\. It may be used, copied, modified, and redistributed, including for commercial purposes, provided that the license and copyright notice are retained\.(LICENSE). Il peut être utilisé, copié, modifié et redistribué, y compris dans un cadre commercial, à condition de conserver la notice de licence et de copyright.
+<sub>Freddy est un projet indépendant, sans lien avec X Corp. Aucun lapin n'a été réellement épuisé.</sub>
